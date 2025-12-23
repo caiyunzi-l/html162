@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>LIU YUNING - 2025 全能巔峰全紀錄</title>
+    <style>
+        :root { --main: #FFD700; --bg: #000; --card: rgba(30, 30, 30, 0.9); }
+        body { background: var(--bg); color: #fff; font-family: 'PingFang TC', sans-serif; margin: 0; overflow-x: hidden; }
+
+        /* 背景巨大的 LIUYUNING 標題 */
+        .watermark {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 18vw; font-weight: 900; color: rgba(255, 215, 0, 0.04);
+            z-index: -1; white-space: nowrap; pointer-events: none; text-transform: uppercase;
+        }
+
+        /* Hero 區域 - 219994.jpg */
+        .hero {
+            height: 70vh; width: 100%;
+            background: linear-gradient(to bottom, transparent, #000), url('219994.jpg') center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        h1 { font-size: 5rem; color: var(--main); margin: 0; letter-spacing: 15px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .section-title { font-size: 2rem; color: var(--main); border-left: 5px solid var(--main); padding-left: 15px; margin: 40px 0 20px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: var(--card); border: 1px solid #333; padding: 25px; cursor: pointer; transition: 0.3s; }
+        .card:hover { border-color: var(--main); background: rgba(255, 215, 0, 0.1); }
+        .card h3 { color: var(--main); margin-top: 0; }
+
+        /* 彈窗樣式 */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-box { background: #111; width: 90%; max-width: 800px; max-height: 85vh; padding: 40px; border: 1px solid var(--main); overflow-y: auto; position: relative; }
+        .close { position: absolute; right: 20px; top: 10px; font-size: 2.5rem; color: var(--main); cursor: pointer; }
+        
+        .list-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .list-table td { padding: 10px; border-bottom: 1px solid #222; font-size: 0.9rem; color: #ddd; }
+        .highlight { color: var(--main); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="watermark">LIUYUNING</div>
+
+    <div class="hero">
+        <h1>劉宇寧</h1>
+        <p style="letter-spacing: 5px;">三平台劇集破萬男主 · 音視雙棲雙頂</p>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">影視成就 (四大古裝男主作品)</h2>
+        <div class="grid">
+            <div class="card" onclick="openModal('sqym')"><h3>《書卷一夢》</h3><p>愛奇藝國民殿堂級劇集 / 角色熱度史冠</p></div>
+            <div class="card" onclick="openModal('zy')"><h3>《折腰》</h3><p>騰訊 30055 熱度 / 魏劭角色熱度 4 億</p></div>
+            <div class="card" onclick="openModal('zlym')"><h3>《珠簾玉幕》</h3><p>優酷最快破萬劇 / 燕子京播放量季冠</p></div>
+            <div class="card" onclick="openModal('yngs')"><h3>《一念關山》</h3><p>愛奇藝 10106 熱度 / 寧遠舟討論斷層</p></div>
+        </div>
+
+        <h2 class="section-title">音樂里程碑 (2025 完整歌單)</h2>
+        <div class="grid">
+            <div class="card" onclick="openModal('all_songs')"><h3>2025 全年發布 (35首)</h3><p>點擊查看 35 首完整曲目與平台清單</p></div>
+            <div class="card" onclick="openModal('all_live')"><h3>2025 Live 舞台 (14首)</h3><p>點擊查看《九萬字》等 14 首現場數據</p></div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-box">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const dataSet = {
+            sqym: {
+                title: "《書卷一夢》詳細成就",
+                list: [
+                    "愛奇藝戲劇單元 <b>國民殿堂級劇集</b>",
+                    "愛奇藝角色熱度 <b>7億斷層史冠</b>",
+                    "刷新2025開播首日站內最高熱度紀錄",
+                    "2025劇集品牌投放總時長和總數 <b>TOP 1</b>",
+                    "包場達27W愛奇藝史冠作品"
+                ]
+            },
+            zy: {
+                title: "《折腰》詳細成就",
+                list: [
+                    "6天劇集破萬，騰訊最高熱度 <b>30055</b>",
+                    "2025騰訊最快破萬古裝劇",
+                    "站內角色熱度突破 <b>4億</b>",
+                    "男主劇招商成績均為平台前三",
+                    "男主劇個人代言投放率 100%"
+                ]
+            },
+            zlym: {
+                title: "《珠簾玉幕》詳細成就",
+                list: [
+                    "3天劇集破萬，優酷最高熱度 <b>10327</b>",
+                    "2024年優酷最快破萬劇，播放量季冠",
+                    "三平台刷新紀錄 TOP 5",
+                    "個人商務：歐萊雅男士代言人"
+                ]
+            },
+            yngs: {
+                title: "《一念關山》詳細成就",
+                list: [
+                    "6天劇集破萬，最高熱度 <b>10106</b>",
+                    "首日熱度破愛奇藝2023年首日最高紀錄",
+                    "15榜 TOP 1，寧遠舟個人討論度斷層",
+                    "獲得金蓮花 <b>最佳男主角提名</b>"
+                ]
+            },
+            all_songs: {
+                title: "2025年發布歌曲 (完整35首)",
+                list: [
+                    "01-17 《努力的人》- 央視新聞暖心勵志曲", "02-06 《緣圈》- 劇《仙台有樹》插曲", "02-09 《故事未完》- 動畫《斗破蒼穹》主題曲",
+                    "04-08 《如夢亦如你》- 劇《千秋令》片頭曲", "04-11 《世界只有我們》- 劇《吃飯跑步和戀愛》主題曲", "04-25 《永不散場的告白》- 北京國際電影節致敬曲",
+                    "05-14 《烽月》- 劇《折腰》情感主題曲", "05-21 《問千年》- 劇《護寶尋蹤》主題曲", "05-30 《我只願》- 電影《時間之子》情感曲",
+                    "06-07 《夢魘之後》- 劇《七根心簡》主題曲", "06-09 《逍遙仙》- 劇《長安的荔枝》插曲", "06-24 《長風謠》- 劇《書卷一夢》片頭曲",
+                    "06-29 《紙片人》- 劇《書卷一夢》插曲", "06-30 《以你之名》- 劇《以法之名》片尾曲", "07-01 《浩渺》- 劇《愛上海軍藍》片頭曲",
+                    "07-04 《同袍》- 劇《守護者》主題曲", "07-17 《星辰與共》- 二專第一首單曲", "08-05 《踏夜升明》- 劇《定風波》片尾曲",
+                    "08-15 《踏蒼穹》- 劇《獻魚》弒神曲", "08-17 《你的眼神》- 二專第二首單曲", "08-21 《世界超有趣》- 綜藝《地球新鮮事》主題曲",
+                    "08-23 《獨愛》- 劇《與晉長安》插曲", "09-15 《想你了》- 二專第三首單曲", "09-28 《提到了你》- 合作單曲",
+                    "10-01 《我愛你中國》- 電影《志願軍》主題曲", "10-07 《毒酒》- 劇《入青雲》主題曲", "10-18 《傷心的人都在跳舞》- 二專第四首單曲",
+                    "10-22 《不沐春風不遇你》- 劇《水龍吟》主題曲", "10-23 《不忘》- 劇《語河傳》情感曲", "10-24 《同歸同往》- 音樂企劃單曲",
+                    "10-28 《萬劍不改》- 劇《天地劍心》主題曲", "11-08 《那朵花》- 劇《四喜》主題曲", "11-09 《若沒有你》- 二專第五首單曲",
+                    "11-24 《萬兩》- 劇《大生意人》主題曲", "11-27 《念舊的人都困在回憶裡》- 合作新歌"
+                ]
+            },
+            all_live: {
+                title: "2025年發布 Live 歌曲 (14首)",
+                list: [
+                    "《璀璨星光》Live - 2024星光大賞", "《斗柄指東天下春》Live - 2025央視春晚 (1w+)",
+                    "《少一點天份》Live - 天賜的聲音 (50w+)", "《座位》Live - 天賜的聲音 (120w+)",
+                    "《野人》Live - 天賜的聲音 (30w+)", "《九萬字》Live - 天賜的聲音 (150w+)",
+                    "《在你身邊》Live - 天賜的聲音 (25w+)", "《自詡周全》Live - 音樂緣計劃 (25w+)",
+                    "《小孩》Live - 音樂緣計劃 (5w+)", "《青春吶》Live - 音樂緣計劃 (10w+)",
+                    "《無所謂》Live - 音樂緣計劃 (5w+)", "《把你的名字念一萬遍》Live - 音樂緣計劃 (15w+)",
+                    "《告別旅行》Live - 音樂緣計劃 (1w+)", "《撲通撲通》Live - 音樂緣計劃 (5w+)"
+                ]
+            }
+        };
+
+        function openModal(key) {
+            const item = dataSet[key];
+            let html = `<h2>${item.title}</h2><table class="list-table">`;
+            item.list.forEach(line => { html += `<tr><td>${line}</td></tr>`; });
+            html += `</table>`;
+            document.getElementById('modalContent').innerHTML = html;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+    </script>
+</body>
+</html>
